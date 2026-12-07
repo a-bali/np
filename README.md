@@ -129,14 +129,5 @@ devenv shell -- np-test
 devenv test
 ```
 
-## Cutting a release
-
-Update the version in `flake.nix`, run `devenv test`, and check the flake with
-`nix flake check` and `nix run .#np -- -version`. After committing the release,
-push a matching annotated tag (for example `v0.1.0`). GitHub Actions tests the
-code, packages Linux and macOS binaries for amd64 and arm64, and publishes the
-four archives and `SHA256SUMS` to GitHub Releases. To build the same archive
-layout locally, run `devenv shell -- bash scripts/package-release.sh v0.1.0 dist`.
-
 The catalog approach is inspired by [nix-search-tv](https://github.com/3timeslazy/nix-search-tv),
 [lazyflakes](https://github.com/MaJDa-sh/lazyflakes), and nixpkgs-multiverse.
